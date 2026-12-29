@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recursos Pro 2027 — Calculadora de Tarifas Gratis y Kits Digitales</title>
+  <meta name="description" content="Calcula gratis tu tarifa/hora real como freelancer o autónomo y descubre nuestros kits digitales en Excel, Google Sheets y Canva para 2027." />
+  <meta property="og:title" content="Recursos Pro 2027 — Calculadora Gratis y Kits Digitales" />
+  <meta property="og:description" content="Descubre cuánto debes cobrar por hora y proyecto en 2027. Herramientas prácticas sin suscripciones." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/portada-finanzas.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Recursos <strong>Pro 2027</strong></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#calculadora">Calculadora gratis</a>
+        <a href="#productos">Kits digitales</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="eyebrow">HERRAMIENTAS PRÁCTICAS · SIN SUSCRIPCIONES</span>
+        <h1>Calcula tu tarifa real<br />y ordena tu negocio en <span class="accent">2027</span></h1>
+        <p class="hero-sub">
+          Usa gratis nuestra calculadora interactiva para dejar de cobrar barato y descubre
+          los kits descargables listos para usar en Excel, Google Sheets y Canva.
+        </p>
+        <div class="hero-actions">
+          <a href="#calculadora" class="btn btn-primary">Usar calculadora gratis ↓</a>
+          <a href="#productos" class="btn btn-ghost">Ver kits digitales</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculadora Gratuita -->
+    <section id="calculadora" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow eyebrow-emerald">HERRAMIENTA GRATUITA</span>
+          <h2>Calculadora de Tarifas Freelance 2027</h2>
+          <p>El error #1 es dividir tu sueldo deseado entre 160 horas/mes. Ajusta tus datos y obtén tu tarifa real al instante.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="card calc-inputs">
+            <div class="card-title-row">
+              <h3>1. Tus objetivos y tiempo</h3>
+              <select id="currency" aria-label="Moneda" class="select-compact">
+                <option value="€" selected>€ (EUR)</option>
+                <option value="$ USD">$ (USD)</option>
+                <option value="$ MXN">$ (MXN)</option>
+                <option value="$ COP">$ (COP)</option>
+                <option value="$ CLP">$ (CLP)</option>
+              </select>
+            </div>
+
+            <div class="fields-grid">
+              <label class="field">
+                <span>Ingreso neto anual deseado</span>
+                <input type="number" id="netIncome" value="36000" min="0" step="500" />
+              </label>
+              <label class="field">
+                <span>Gastos operativos anuales</span>
+                <input type="number" id="expenses" value="6000" min="0" step="200" />
+              </label>
+              <label class="field">
+                <span>% Impuestos efectivos</span>
+                <input type="number" id="taxPct" value="25" min="0" max="80" step="1" />
+              </label>
+              <label class="field">
+                <span>Semanas de vacaciones / año</span>
+                <input type="number" id="vacationWeeks" value="4" min="0" max="26" step="1" />
+              </label>
+              <label class="field">
+                <span>Días festivos / baja / admin</span>
+                <input type="number" id="offDays" value="12" min="0" max="100" step="1" />
+              </label>
+              <label class="field">
+                <span>Horas trabajadas / semana</span>
+                <input type="number" id="hoursWeek" value="38" min="1" max="80" step="1" />
+              </label>
+              <label class="field">
+                <span>% Tiempo realmente facturable</span>
+                <input type="number" id="billablePct" value="65" min="5" max="100" step="5" />
+              </label>
+              <label class="field">
+                <span>Horas estimadas del proyecto</span>
+                <input type="number" id="projectHours" value="25" min="1" max="2000" step="1" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card calc-outputs">
+            <h3>2. Tu resultado en tiempo real</h3>
+
+            <div class="kpi-grid">
+              <div class="kpi kpi-warn">
+                <span class="kpi-label">Tarifa / hora mínima</span>
+                <strong id="outMinRate">0 €</strong>
+                <small>Punto de equilibrio</small>
+              </div>
+              <div class="kpi kpi-best">
+                <span class="kpi-label">Tarifa recomendada (+20%)</span>
+                <strong id="outRecRate">0 €</strong>
+                <small>Con margen de crecimiento</small>
+              </div>
+              <div class="kpi">
+                <span class="kpi-label">Tarifa diaria (8h)</span>
+                <strong id="outDayRate">0 €</strong>
+                <small>Jornada completa</small>
+              </div>
+              <div class="kpi">
+                <span class="kpi-label">Facturación bruta / mes</span>
+                <strong id="outMonthlyGross">0 €</strong>
+                <small id="outBillableHours">0 h facturables/año</small>
+              </div>
+            </div>
+
+            <div class="pkg-box">
+              <div class="pkg-title">Simulador de presupuesto en 3 paquetes <small>(incluye +15% colchón)</small></div>
+              <div class="pkg-grid">
+                <div class="pkg">
+                  <span>Esencial</span>
+                  <strong id="outPkgBasic">0 €</strong>
+                </div>
+                <div class="pkg pkg-mid">
+                  <span>Recomendado ★</span>
+                  <strong id="outPkgRec">0 €</strong>
+                </div>
+                <div class="pkg">
+                  <span>Premium VIP</span>
+                  <strong id="outPkgVip">0 €</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bridge-banner">
+          <div>
+            <strong>¿Quieres esto conectado a tus facturas, gastos e impuestos trimestrales?</strong>
+            <span>Llévate el sistema completo en Excel y Google Sheets con pago único de por vida.</span>
+          </div>
+          <div class="bridge-actions">
+            <button type="button" class="btn-coupon" data-copy-target="FINANZAS_COUPON">
+              Copiar cupón: <span id="bridgeCoupon">LANZAMIENTO2027</span>
+            </button>
+            <a id="bridgeCta" href="https://gumroad.com/" target="_blank" rel="noopener" class="btn btn-primary">Ver pack por 19 € →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de Productos -->
+    <section id="productos" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow eyebrow-lime">TIENDA DE RECURSOS</span>
+          <h2>Kits digitales listos para usar hoy</h2>
+          <p>Pago único en Gumroad, descarga inmediata y sin cuotas mensuales.</p>
+        </div>
+
+        <div class="products-grid">
+          <!-- Producto 1 -->
+          <article class="product-card product-finanzas">
+            <img src="assets/portada-finanzas.png" alt="FreelanceFinanzas Pro 2027 — Excel y Google Sheets" class="product-img" />
+            <div class="product-body">
+              <div class="product-meta">
+                <span class="tag tag-emerald">Excel + Google Sheets</span>
+                <div class="price-box">
+                  <span class="price-old">29 €</span>
+                  <span class="price-new">19 €</span>
+                </div>
+              </div>
+              <h3>FreelanceFinanzas Pro 2027</h3>
+              <p>Control financiero completo para autónomos y freelancers en España y LATAM en 10 minutos a la semana.</p>
+              <ul class="features">
+                <li>8 pestañas conectadas (Dashboard, Facturas, Gastos, Clientes)</li>
+                <li>Estimador automático de IVA/IGV e IRPF trimestral (T1–T4)</li>
+                <li>Versión DEMO + versión LIMPIA (200 facturas y 200 gastos)</li>
+                <li>Plantillas editables Word (Factura + Presupuesto en 3 paquetes)</li>
+                <li>Guía rápida PDF + 7 scripts de cobro para copiar y pegar</li>
+              </ul>
+              <div class="product-footer">
+                <button type="button" class="btn-coupon" data-copy-target="FINANZAS_COUPON">
+                  Cupón: <span id="finCoupon">LANZAMIENTO2027</span>
+                </button>
+                <a id="finCta" href="https://gumroad.com/" target="_blank" rel="noopener" class="btn btn-primary btn-block">Comprar en Gumroad →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Producto 2 -->
+          <article class="product-card product-fitcoach">
+            <img src="assets/portada-fitcoach.png" alt="FitCoach Kit Canva 2027 — Plantillas para entrenadores y nutricionistas" class="product-img" />
+            <div class="product-body">
+              <div class="product-meta">
+                <span class="tag tag-lime">Canva Gratis · Español</span>
+                <div class="price-box">
+                  <span class="price-old">29 €</span>
+                  <span class="price-new">19 €</span>
+                </div>
+              </div>
+              <h3>FitCoach Kit Canva 2027</h3>
+              <p>Plantillas editables para entrenadores personales y nutricionistas que quieren captar clientes en enero sin diseñar desde cero.</p>
+              <ul class="features">
+                <li>Post Vertical 4:5 («Plazas abiertas enero 2027»)</li>
+                <li>Carrusel educativo de 3 páginas listo para guardar</li>
+                <li>Story 9:16 («Reto 8 semanas») con llamada a DM</li>
+                <li>Flyer A4 de planes y tarifas en 3 niveles</li>
+                <li>30 copys + 5 bloques de hashtags + calendario visual de 30 días</li>
+              </ul>
+              <div class="product-footer">
+                <button type="button" class="btn-coupon" data-copy-target="FITCOACH_COUPON">
+                  Cupón: <span id="fitCoupon">ENERO2027</span>
+                </button>
+                <a id="fitCta" href="https://gumroad.com/" target="_blank" rel="noopener" class="btn btn-lime btn-block">Comprar en Gumroad →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div><strong>Pago seguro</strong><span>Procesado por Gumroad (tarjeta / PayPal)</span></div>
+        <div><strong>Descarga instantánea</strong><span>Acceso inmediato tras la compra</span></div>
+        <div><strong>Sin suscripciones</strong><span>Pago único, archivos tuyos para siempre</span></div>
+        <div><strong>Garantía 14 días</strong><span>Devolución sin preguntas si no encaja</span></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="eyebrow">DUDAS FRECUENTES</span>
+          <h2>Preguntas rápidas</h2>
+        </div>
+        <details open>
+          <summary>¿La calculadora de tarifas es realmente gratis?</summary>
+          <p>Sí, 100% gratuita y sin registro. Los cálculos se ejecutan directamente en tu navegador y no guardamos ninguno de tus datos.</p>
+        </details>
+        <details>
+          <summary>¿Necesito programas de pago para usar los kits?</summary>
+          <p>No. FreelanceFinanzas Pro funciona en Microsoft Excel, Google Sheets (gratis) y LibreOffice. FitCoach Kit Canva funciona con una cuenta gratuita de Canva.</p>
+        </details>
+        <details>
+          <summary>¿Sirve si vivo en Latinoamérica?</summary>
+          <p>Sí. En el Excel puedes elegir moneda (€, $, MXN, COP, CLP), porcentaje de IVA/IGV y retenciones desde una sola celda. FitCoach Kit Canva está completamente en español neutro.</p>
+        </details>
+        <details>
+          <summary>¿Cómo aplico el cupón de lanzamiento?</summary>
+          <p>Pulsa el botón del cupón en esta página para copiarlo y pégalo en el campo «Discount code» al finalizar tu compra en Gumroad para bajar de 29 € a 19 €.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2027 Recursos Pro · Alojado gratis en GitHub Pages</span>
+      <span>Ventas seguras a través de Gumroad</span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
